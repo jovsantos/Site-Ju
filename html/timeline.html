@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossa história</title>
+
+  <!-- FONTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Satisfy&family=Italianno&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS desta página -->
+  <link rel="stylesheet" href="../css/timeline.css">
+</head>
+<body class="timeline-body">
+
+  <!-- fundo -->
+  <div class="stars"></div>
+
+  <!-- ÁUDIOS -->
+  <audio id="envelopeSound" src="../audio/envelope.mp3" preload="auto"></audio>
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <!-- PLAYER -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-play-btn" id="playPauseBtn">⏸</button>
+
+    <div class="music-info">
+      <div class="music-title" id="musicTitle">Playlist</div>
+      <div class="music-artist" id="musicArtist">Playlist</div>
+    </div>
+
+    <div class="music-volume">
+      <span class="music-volume-icon">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.18">
+    </div>
+
+    <!-- botão de pular -->
+    <button class="music-play-btn" id="nextBtn">⏭</button>
+  </div>
+
+  <main class="timeline-main">
+    <!-- Cabeçalho na página inteira -->
+    <header class="timeline-header">
+      <p class="timeline-eyebrow">Nosso tempo juntos</p>
+      <h1 class="timeline-title">João + Juliane 👩🏻‍❤️‍💋‍👨🏽</h1>
+      <p class="timeline-subtitle">
+        Desde o dia em que tudo começou, cada segundo ao seu lado virou parte da nossa história.
+      </p>
+    </header>
+
+    <!-- Contador -->
+    <section class="timer-section">
+      <h2 class="timer-title">Estamos juntos há</h2>
+
+      <div class="timer-grid">
+        <div class="timer-box">
+          <span class="timer-value" id="yearsValue">0</span>
+          <span class="timer-label">Anos</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="monthsValue">0</span>
+          <span class="timer-label">Meses</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="daysValue">0</span>
+          <span class="timer-label">Dias</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="hoursValue">0</span>
+          <span class="timer-label">Horas</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="minutesValue">0</span>
+          <span class="timer-label">Minutos</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-value" id="secondsValue">0</span>
+          <span class="timer-label">Segundos</span>
+        </div>
+      </div>
+
+      <p class="timer-extra" id="fullDaysText">
+        Contando cada dia desde o nosso começo.
+      </p>
+    </section>
+
+    <!-- Linha do tempo com fotos -->
+    <section class="events-section">
+      <h2 class="events-title">Nossa História 💘 </h2>
+
+      <ol class="events-list">
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">18/12/2024</p>
+            <h3 class="event-title">As Primeiras Mensagens 📲 </h3>
+            <p class="event-text">
+              Depois de ver a mulher mais linda do mundo, tive coragem de dar o primeiro passo!
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/mensagens.jpg" alt="Foto do começo de tudo">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">24/12/2024</p>
+            <h3 class="event-title">O Jogo Que Fez a Nossa União ⚽</h3>
+            <p class="event-text">
+             Sempre nos encontravamos em um lugar, mas quem imaginaria que esse "passatempo" seria tão especial na nossa história? 😉
+            <div class="event-photo">
+              <img src="../img/fotos/pebolim.jpg" alt="Foto de um momento especial">
+            </div>
+          </div>
+        </li>
+
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">02/05/2025</p>
+            <h3 class="event-title">Primeiro Encontro 👩🏻‍❤️‍👨🏽</h3>
+            <p class="event-text">
+              Nossa primeira vez juntinhos, onde tudo começou e percebemos que nossa conexão era mágica. 🥰
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/bourbon.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">15/06/2025</p>
+            <h3 class="event-title">Troca De Presentes 🎁</h3>
+            <p class="event-text">
+              Combinamos presentes, e aqui eu tive certeza que te queria pra vida toda! 🫶🏽
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/outback.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">20/06/2025</p>
+            <h3 class="event-title">Primeiro Smash 🍔</h3>
+            <p class="event-text">
+              Desde a primeira mordida até última, tivemos certeza que esse seria nosso lugar favorito!
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/smash.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+         <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">29/06/2025</p>
+            <h3 class="event-title">Vassoura Quebrada 🧙🏻</h3>
+            <p class="event-text">
+              Um dos nossos melhores passeios, com uma experiência literalmente mágica! ✨
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/vassoura.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">29/06/2025</p>
+            <h3 class="event-title">Cinema Parque da Cidade 🎞️</h3>
+            <p class="event-text">
+              Nesse mesmo dia conhecemos nosso cinema favorito! 
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/cinemadragao.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date">💖 20/07/2025 💖</p>
+            <h3 class="event-title"> O Pedido Oficial 💍</h3>
+            <p class="event-text">
+              Já tinhamos vivido tantas coisas que a história não podia ser diferente, a mulher da minha vida era você! 💗
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/começo.jpg " alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 26/07/2025 </p>
+            <h3 class="event-title"> Passeio No Parque 🌳 </h3>
+            <p class="event-text">
+              Passamos o dia no parque e fizemos o piquenique das cores! (voltamos mortos de tanto andar de bicicleta 😅).
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/parque.jpg " alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+           <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 27/07/2025 </p>
+            <h3 class="event-title"> Nosso Joguinho 🧩 </h3>
+            <p class="event-text">
+              Ficamos dias jogando esse jogo, através dele descobrimos muitas coisas sobre o outro.
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/jogo.jpg " alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 14/09/2025 </p>
+            <h3 class="event-title"> Tantos Almoços Juntos 🍽️ </h3>
+            <p class="event-text">
+              Tantos passeios, diversos almoços e vários jantares juntinhos. 😋
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/juoutback.jpg " alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+         <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 26/10/2025 </p>
+            <h3 class="event-title"> Viagem Juntos 🚌 </h3>
+            <p class="event-text">
+              Depois de tantos passeios, viajamos juntos para o Rio de Janeiro!
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/rio.jpg " alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 23/11/2025 </p>
+            <h3 class="event-title"> Meu Aniversário 🎉 </h3>
+            <p class="event-text">
+              Me levou em um aquário GIGANTE e fez esse dia ser o mais especial de todos! 
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/aquario.jpg " alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 23/11/2025 </p>
+            <h3 class="event-title"> Pinguim Kowalski 🐧 </h3>
+            <p class="event-text">
+              Vi meu animal favorito de perto e ganhei um PRESENTÃO seu! 😍
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/kowalski.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 23/11/2025 </p>
+            <h3 class="event-title"> Melhor Aniversário Da Minha Vida! 🎊🐧 </h3>
+            <p class="event-text">
+              Você tornou esse dia tão incrível, mas o melhor presente eu já tinha... VOCÊ! 🫶🏼🫶🏼🫶🏼🫶🏼
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/aniversarioju23.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 22/12/2025 </p>
+            <h3 class="event-title"> Tranças 💇🏻‍♀️💇🏽‍♂️ </h3>
+            <p class="event-text">
+              Fizemos tranças juntos e cá entre nós, ficamos muito estilosos.😎
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/tranças.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 24/12/2025 </p>
+            <h3 class="event-title"> Natal 🎅🏼 </h3>
+            <p class="event-text">
+              Nosso primeiro natal juntos e nossa primeira missa juntos!  
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/natal.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-dot"></div>
+          <div class="event-content">
+            <p class="event-date"> 31/12/2025 </p>
+            <h3 class="event-title"> Ano Novo 🎆 </h3>
+            <p class="event-text">
+              Passamos o ano novo juntinhos e eu tenho certeza que é o primeiro de muitos! TE AMO 💝 
+            </p>
+            <div class="event-photo">
+              <img src="../img/fotos/anonovo.jpg" alt="Nossa foto preferida">
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="timeline-end">
+  <p class="timeline-end-label">Até aqui, nossa história está escrita.</p>
+  <p class="timeline-end-sub">
+    Daqui pra frente, cada ano vira uma página nova pra gente comemorar. TE AMO MINHA BUXEXUDA!
+  </p>
+</section>
+
+
+    <!-- Bodas -->
+  <section class="bodas-section">
+  <h2 class="bodas-title">Nosso tempo em bodas 💍</h2>
+  <p class="bodas-subtitle">
+    Arraste para o lado para ver cada boda e quanto falta para chegar em cada uma.
+  </p>
+
+  <div class="bodas-slider" id="bodasSlider"></div>
+</section>
+
+<section class="nav-3d-section nav-3d-section--side">
+  <div class="nav-3d-track nav-3d-track--side">
+    <a href="timeline.html" class="nav-3d-item nav-3d-item--active">
+      <span class="nav-3d-label">Timeline</span>
+    </a>
+    <a href="quiz.html" class="nav-3d-item">
+      <span class="nav-3d-label">Joguinhos</span>
+    </a>
+    <a href="flor.html" class="nav-3d-item">
+      <span class="nav-3d-label">Surpresa</span>
+    </a>
+  </div>
+</section>
+
+
+    <!-- Mensagem final -->
+    <section class="closing-section">
+      <h2 class="closing-title">E isso é só o começo</h2>
+      <p class="closing-text">
+        Que a gente continue colecionando dias, meses, anos e bodas. Que cada capítulo seja ainda mais especial que o anterior.
+      </p>
+
+      <a href="index.html" class="back-button">
+        Voltar para a cartinha
+      </a>
+    </section>
+    <div class="timeline-footer-spacer"></div>
+
+  </main>
+
+  <div class="photo-lightbox" id="photoLightbox">
+  <div class="photo-lightbox-inner">
+    <img id="photoLightboxImg" src="" alt="">
+  </div>
+</div>
+
+  <!-- JS desta página -->
+  <script src="../js/timeline.js"></script>
+</body>
+</html>

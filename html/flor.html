@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tulipa para você 🌷</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FONTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Satisfy&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/flor.css">
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <!-- PLAYER -->
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <div class="music-player" id="musicPlayer">
+    <button class="music-play-btn" id="playPauseBtn">⏸</button>
+
+    <div class="music-info">
+      <div class="music-title" id="musicTitle">Aliança</div>
+      <div class="music-artist" id="musicArtist">Tribalistas</div>
+    </div>
+
+    <div class="music-volume">
+      <span class="music-volume-icon">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.18">
+    </div>
+
+    <button class="music-play-btn" id="nextBtn">⏭</button>
+  </div>
+
+  <!-- MENU 3D LATERAL (Timeline / Joguinhos / Flor) -->
+  <section class="nav-3d-section nav-3d-section--side">
+    <div class="nav-3d-track nav-3d-track--side">
+      <a href="timeline.html" class="nav-3d-item">
+        <span class="nav-3d-label">Timeline</span>
+      </a>
+      <a href="quiz.html" class="nav-3d-item">
+        <span class="nav-3d-label">Joguinhos</span>
+      </a>
+      <a href="flor.html" class="nav-3d-item nav-3d-item--active">
+        <span class="nav-3d-label">Surpresa</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="scene">
+    <div class="message">
+      <p class="message-eyebrow">Para você, meu amor</p>
+      <h1 class="message-title">Uma tulipa rosa e roxa 🌷</h1>
+      <p class="message-text">
+        Se pudesse, encheria essa tela de flores. Mas comecei por essa, feita só pra você.
+      </p>
+    </div>
+
+    <!-- empurra flor + botão mais pra baixo -->
+    <div class="scene-spacer"></div>
+
+    <!-- UMA TULIPA COM BALANÇO SUAVE -->
+    <div class="tulip-wrapper">
+      <div class="tulip-stem">
+        <div class="tulip-leaf left"></div>
+        <div class="tulip-leaf right"></div>
+      </div>
+
+      <div class="tulip-head">
+        <div class="tulip-petal-base"></div>
+
+        <div class="tulip-petal center"></div>
+        <div class="tulip-petal left"></div>
+        <div class="tulip-petal right"></div>
+
+        <div class="tulip-highlight"></div>
+        <div class="tulip-heart h1"></div>
+        <div class="tulip-heart h2"></div>
+      </div>
+
+      <!-- corações flutuando da tulipa -->
+      <div class="floating-heart h-left"></div>
+      <div class="floating-heart h-center"></div>
+      <div class="floating-heart h-right"></div>
+    </div>
+
+    <div class="back-link">
+      <a href="index.html" class="back-button">Voltar para a cartinha</a>
+    </div>
+  </div>
+
+  <script src="../js/flor.js"></script>
+</body>
+</html>

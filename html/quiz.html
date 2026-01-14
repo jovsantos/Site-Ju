@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz, Memória & Mimos</title>
+
+  <!-- FONTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Satisfy&family=Italianno&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body class="quiz-body">
+
+  <!-- fundo -->
+  <div class="stars"></div>
+
+  <!-- PLAYER -->
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <div class="music-player" id="musicPlayer">
+    <button class="music-play-btn" id="playPauseBtn">⏸</button>
+
+    <div class="music-info">
+      <div class="music-title" id="musicTitle">Aliança</div>
+      <div class="music-artist" id="musicArtist">Tribalistas</div>
+    </div>
+
+    <div class="music-volume">
+      <span class="music-volume-icon">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.18">
+    </div>
+
+    <button class="music-play-btn" id="nextBtn">⏭</button>
+  </div>
+
+  <!-- MENU 3D LATERAL (Timeline / Quiz) -->
+  <section class="nav-3d-section nav-3d-section--side">
+    <div class="nav-3d-track nav-3d-track--side">
+      <a href="timeline.html" class="nav-3d-item">
+        <span class="nav-3d-label">Timeline</span>
+      </a>
+      <a href="quiz.html" class="nav-3d-item nav-3d-item--active">
+        <span class="nav-3d-label">Joguinhos</span>
+      </a>
+      <a href="flor.html" class="nav-3d-item">
+        <span class="nav-3d-label">Surpresa</span>
+      </a>
+    </div>
+  </section>
+
+  <main class="quiz-main">
+    <!-- Cabeçalho geral -->
+    <header class="quiz-header">
+      <p class="quiz-eyebrow">Nosso mundo secreto</p>
+      <h1 class="quiz-title">Quiz 🎲</h1>
+      <p class="quiz-subtitle">
+        Primeiro um quiz, quero ver se você lembra de cada pedacinho da nossa história. 👩🏻‍❤️‍💋‍👨🏽 
+      </p>
+    </header>
+
+    <!-- 1) SEÇÃO QUIZ -->
+    <section class="quiz-card" id="quizSection">
+      <h2 class="quiz-section-title">Quiz JuJo</h2>
+
+      <div class="quiz-progress">
+        <span id="quizQuestionIndex">1</span>/<span id="quizQuestionTotal">20</span>
+      </div>
+
+      <h3 class="quiz-question" id="quizQuestionText">
+        Qual foi o primeiro lugar em que a gente se encontrou?
+      </h3>
+
+      <div class="quiz-options" id="quizOptions">
+        <!-- JS insere as alternativas aqui -->
+      </div>
+
+      <div class="quiz-actions">
+        <button class="quiz-btn" id="quizNextBtn">Próxima pergunta</button>
+        <button class="quiz-secondary-btn" id="quizRestartBtn">Recomeçar</button>
+      </div>
+
+      <p class="quiz-result" id="quizResultText"></p>
+    </section>
+
+    <!-- 2) SEÇÃO JOGO DA MEMÓRIA -->
+    <section class="memory-section" id="memorySection">
+      <header class="memory-header">
+        <h2 class="memory-title">Jogo da Memória 🧩</h2>
+        <p class="memory-subtitle">
+          Vira as cartinhas e tenta encontrar os pares das nossas fotos. Cada par é uma lembrança nossa. 🤓
+        </p>
+
+        <!-- TENTATIVAS, PARES E RECORDE NA MESMA LINHA -->
+        <div class="memory-stats">
+          <span class="memory-label">
+            TENTATIVAS:
+            <span class="memory-value" id="memoryMoves">0</span>
+          </span>
+
+          <span class="memory-label">
+            PARES ENCONTRADOS:
+            <span class="memory-value" id="memoryMatches">0</span>
+            <span class="memory-total">/32</span>
+          </span>
+
+          <span class="memory-label">
+            RECORDE DE JOGADAS:
+            <span class="memory-value" id="memoryBest">--</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- grade 8x8 (64 cartas = 32 pares) -->
+      <div class="memory-grid" id="memoryGrid">
+        <!-- As cartas serão geradas via JS, cada uma com uma foto nossa como frente -->
+      </div>
+
+      <div class="memory-actions">
+        <button class="quiz-secondary-btn" id="memoryRestartBtn">Recomeçar jogo</button>
+      </div>
+    </section>
+
+    <!-- 3) SEÇÃO VALES & MIMOS -->
+    <section class="vouchers-section">
+      <h2 class="vouchers-title">Vales & Mimos 🎟️</h2>
+      <p class="vouchers-subtitle">
+        Você pode usar qualquer um desses vales quando quiser. Eu prometo cumprir cada um deles. 💝
+      </p>
+
+      <div class="vouchers-grid">
+        <article class="voucher-card">
+          <div class="voucher-inner">
+            <div class="voucher-front">
+              <span class="voucher-label">Vale 01</span>
+              <span class="voucher-hint">Clique para revelar</span>
+            </div>
+            <div class="voucher-back">
+              <h3 class="voucher-title">Vale Smash 🍔</h3>
+              <p class="voucher-text">
+                Direito a um jantar no SmashBurguer! (Qualquer Dia que quiser).
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="voucher-card">
+          <div class="voucher-inner">
+            <div class="voucher-front">
+              <span class="voucher-label">Vale 02</span>
+              <span class="voucher-hint">Clique para revelar</span>
+            </div>
+            <div class="voucher-back">
+              <h3 class="voucher-title">Vale Passeio Surpresa 🤔</h3>
+              <p class="voucher-text">
+                Um passeio surpresa planejado inteiramente por mim. (Avisar o uso no mínimo 1 semana antes)
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="voucher-card">
+          <div class="voucher-inner">
+            <div class="voucher-front">
+              <span class="voucher-label">Vale 03</span>
+              <span class="voucher-hint">Clique para revelar</span>
+            </div>
+            <div class="voucher-back">
+              <h3 class="voucher-title">Vale Provedor 🤵🏽‍♂️</h3>
+              <p class="voucher-text">
+                Tem o direito de deixar eu pagar qualquer coisa para te deixar mais linda! (cabelo, unha, etc) 💄
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="voucher-card">
+          <div class="voucher-inner">
+            <div class="voucher-front">
+              <span class="voucher-label">Vale 04</span>
+              <span class="voucher-hint">Clique para revelar</span>
+            </div>
+            <div class="voucher-back">
+              <h3 class="voucher-title">Vale Carinho e Massagem 💆🏻‍♀️</h3>
+              <p class="voucher-text">
+                Qualquer dia que estiver cansada ou carente, pode me chamar que resolvo rapidinho! 🥰 (Tenho que estar perto!)
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="voucher-card">
+          <div class="voucher-inner">
+            <div class="voucher-front">
+              <span class="voucher-label">Vale 05</span>
+              <span class="voucher-hint">Clique para revelar</span>
+            </div>
+            <div class="voucher-back">
+              <h3 class="voucher-title">Vale em Branco ⬜</h3>
+              <p class="voucher-text">
+                "Este vale é um cheque em branco: você escreve o que quer e eu realizo (sujeito à aprovação do RH - vulgo, eu)"
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="voucher-card">
+          <div class="voucher-inner">
+            <div class="voucher-front">
+              <span class="voucher-label">Vale 06</span>
+              <span class="voucher-hint">Clique para revelar</span>
+            </div>
+            <div class="voucher-back">
+              <h3 class="voucher-title">Vale Chocolate 🍫 </h3>
+              <p class="voucher-text">
+                Você escolhe 5 chocolates do seu gosto e eu trago pra você!
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiz-back">
+      <a href="index.html" class="back-button">
+        Voltar para a cartinha
+      </a>
+    </section>
+
+    <div class="quiz-footer-spacer"></div>
+  </main>
+
+  <!-- TELINHA DE PARABÉNS -->
+  <div class="congrats-overlay" id="congratsOverlay">
+    <div class="congrats-card">
+      <button class="congrats-close" id="congratsCloseBtn">✕</button>
+
+      <p class="congrats-eyebrow">Parabéns, meu amor</p>
+      <h2 class="congrats-title">Você arrasou nos joguinhos!</h2>
+
+      <!-- CONFETE -->
+      <div class="confetti-container" id="confettiContainer"></div>
+
+      <p class="congrats-text" id="congratsMessage">
+        Obrigado por jogar comigo. Cada resposta e cada parzinho encontrado é mais um sorriso nosso.
+      </p>
+
+      <button class="congrats-btn" id="congratsOkBtn">
+        Continuar aproveitando o site
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

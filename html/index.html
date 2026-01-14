@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz aniversário, meu amor</title>
+
+  <!-- FONTES ROMÂNTICAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Satisfy&family=Italianno&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS desta página -->
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <!-- Fundo com estrelinhas -->
+  <div class="stars"></div>
+
+  <!-- ÁUDIOS (efeito envelope + música de fundo em playlist) -->
+  <audio id="envelopeSound" src="../audio/envelope.mp3" preload="auto"></audio>
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <!-- PLAYER -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-play-btn" id="playPauseBtn">
+      ⏸
+    </button>
+
+    <div class="music-info">
+      <div class="music-title" id="musicTitle">Mirrors</div>
+      <div class="music-artist" id="musicArtist">Justin Timberlake</div>
+    </div>
+
+    <div class="music-volume">
+      <span class="music-volume-icon">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.18">
+    </div>
+
+    <button class="music-play-btn" id="nextBtn">
+      ⏭
+    </button>
+  </div>
+
+  <!-- TELA 1: ENVELOPE COM CARTA DENTRO -->
+  <section class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-center">
+      <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+
+          <div class="envelope-letter">
+            <p>Feito com muito carinho, para</p>
+            <p class="envelope-name">Juliane 😚</p>
+          </div>
+
+          <div class="envelope-seal">💌</div>
+        </div>
+      </div>
+
+      <button class="envelope-button" id="openLetterBtn">
+        Abrir Cartinha
+      </button>
+      <p class="envelope-hint">
+        Um envelope guardando o começo do seu presente.
+      </p>
+    </div>
+  </section>
+
+  <!-- TELA 2: CARD PRINCIPAL -->
+  <main class="card card-hidden" id="mainCard">
+    <div class="card-inner">
+
+      <div class="top-label">
+        <span>Para o amor da minha vida</span>
+        <div class="top-label-line"></div>
+      </div>
+
+      <div class="nickname">
+        Juliane da Silva Barros (Buxexuda)<span> 😚</span>
+      </div>
+
+      <div class="birthday-pill">
+        <span class="spark">✨</span>
+        <span>Hoje o mundo fica mais bonito, porque é o seu dia.</span>
+      </div>
+
+      <!-- FOTO EM DESTAQUE -->
+      <div class="photo-wrapper">
+        <img src="../img/fotos/foto Ju.png" alt="Foto da minha Buxexuda linda">
+      </div>
+
+      <h1>
+        Feliz aniversário,
+        <span class="highlight-name">meu amor </span>
+      </h1>
+
+      <div class="letter-text">
+        Meu amor, cada instante ao seu lado deixa minha vida mais leve,
+        mais engraçada e cheia de cor.
+
+        Que este dia seja tão lindo quanto o seu sorriso e tão doce quanto o seu abraço.
+        Que você nunca esqueça o tamanho do bem que faz ao meu coração, só por existir.
+
+        <strong>Esse site é o meu jeito de transformar tudo isso em um lugar só nosso,
+        para você visitar sempre que quiser lembrar o quanto é amada.</strong>
+      </div>
+
+      <div class="signature-block">
+        Com todo o meu carinho,
+
+        <div class="signature-name">
+          Seu Bicudo 💌
+        </div>
+
+        <div class="future-line">
+          Que venham muitos outros aniversários juntinhos.
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button class="primary-btn" onclick="irParaNossoMundo()">
+          <span>💜</span>
+          <span>Abrir nosso mundo</span>
+        </button>
+
+        <p class="secondary-note">
+          Aqui é só o começo. O resto do presente está te esperando logo depois deste clique.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- JS desta página -->
+  <script src="../js/index.js"></script>
+</body>
+</html>
