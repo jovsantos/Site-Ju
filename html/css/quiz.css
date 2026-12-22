@@ -1,3 +1,4 @@
+
 :root {
   --roxo-escuro: #2f1c53;
   --roxo-medio: #7d5ae0;
@@ -17,6 +18,10 @@ html, body {
   height: 100%;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 /* FUNDO */
 body.quiz-body {
   font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -25,9 +30,10 @@ body.quiz-body {
   color: var(--texto-principal);
   padding: 24px 14px 32px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
-/* estrelas (igual timeline) */
+/* ESTRELAS */
 .stars {
   position: fixed;
   inset: 0;
@@ -51,7 +57,7 @@ body.quiz-body {
   100% { opacity: 0.9; transform: scale(1.03); }
 }
 
-/* PLAYER (mesmo estilo da timeline) */
+/* PLAYER */
 .music-player {
   position: fixed;
   bottom: 16px;
@@ -120,7 +126,7 @@ body.quiz-body {
   width: 80px;
 }
 
-/* ---------- MENU 3D LATERAL (Timeline / Quiz) ---------- */
+/* MENU 3D */
 .nav-3d-section {
   margin: 40px auto 10px;
   max-width: 720px;
@@ -175,7 +181,7 @@ body.quiz-body {
   color: #2b0b40;
 }
 
-/* lateral esquerda topo */
+/* MENU LATERAL DESKTOP */
 .nav-3d-section--side {
   position: fixed;
   top: 40px;
@@ -197,13 +203,7 @@ body.quiz-body {
   text-align: left;
 }
 
-@media (max-width: 640px) {
-  .nav-3d-section--side {
-    display: none;
-  }
-}
-
-/* ---------- CONTEÚDO PRINCIPAL ---------- */
+/* CONTEÚDO PRINCIPAL */
 .quiz-main {
   position: relative;
   z-index: 1;
@@ -237,7 +237,7 @@ body.quiz-body {
   color: rgba(238, 225, 255, 0.9);
 }
 
-/* ---------- CARD DO QUIZ ---------- */
+/* CARD DO QUIZ */
 .quiz-card {
   background: rgba(18, 7, 40, 0.88);
   border-radius: 24px;
@@ -268,7 +268,7 @@ body.quiz-body {
   color: #ffeefc;
 }
 
-/* opções */
+/* OPÇÕES */
 .quiz-options {
   display: grid;
   gap: 10px;
@@ -309,7 +309,7 @@ body.quiz-body {
   color: #fff7f7;
 }
 
-/* botões de ação */
+/* BOTÕES DE AÇÃO */
 .quiz-actions {
   display: flex;
   gap: 10px;
@@ -345,7 +345,7 @@ body.quiz-body {
   min-height: 1.2em;
 }
 
-/* ---------- JOGO DA MEMÓRIA ---------- */
+/* JOGO DA MEMÓRIA */
 .memory-section {
   margin-top: 32px;
 }
@@ -367,12 +367,10 @@ body.quiz-body {
   color: rgba(235, 220, 255, 0.9);
 }
 
-/* linha antiga (se quiser pode remover depois) */
 .memory-info {
   display: none;
 }
 
-/* NOVA LINHA: tentativas, pares e recorde */
 .memory-stats {
   display: flex;
   flex-wrap: wrap;
@@ -400,7 +398,7 @@ body.quiz-body {
   opacity: 0.8;
 }
 
-/* grid 8x8 */
+/* GRID 8X8 */
 .memory-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -409,7 +407,7 @@ body.quiz-body {
   margin: 0 auto;
 }
 
-/* carta */
+/* CARTAS */
 .memory-card {
   position: relative;
   width: 100%;
@@ -426,13 +424,11 @@ body.quiz-body {
   transition: transform 0.35s ease;
 }
 
-/* estados */
 .memory-card.flipped .memory-card-inner,
 .memory-card.matched .memory-card-inner {
   transform: rotateY(180deg);
 }
 
-/* frente e verso */
 .memory-card-front,
 .memory-card-back {
   position: absolute;
@@ -441,7 +437,6 @@ body.quiz-body {
   border-radius: 14px;
 }
 
-/* verso */
 .memory-card-back {
   background: radial-gradient(circle at top left, rgba(255, 215, 242, 0.4), rgba(18, 7, 40, 0.95));
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -453,7 +448,6 @@ body.quiz-body {
   font-size: 1.4rem;
 }
 
-/* frente (foto) */
 .memory-card-front {
   transform: rotateY(180deg);
   overflow: hidden;
@@ -467,7 +461,6 @@ body.quiz-body {
   object-fit: cover;
 }
 
-/* cartas já encontradas */
 .memory-card.matched {
   cursor: default;
 }
@@ -476,13 +469,12 @@ body.quiz-body {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
-/* ações do jogo */
 .memory-actions {
   margin-top: 14px;
   text-align: center;
 }
 
-/* ---------- VOUCHERS / MIMOS ---------- */
+/* VALES / MIMOS */
 .vouchers-section {
   margin-top: 32px;
 }
@@ -508,12 +500,10 @@ body.quiz-body {
   gap: 14px;
 }
 
-/* container externo do vale */
 .voucher-card {
   perspective: 900px;
 }
 
-/* parte que gira */
 .voucher-inner {
   position: relative;
   width: 100%;
@@ -524,12 +514,10 @@ body.quiz-body {
   cursor: pointer;
 }
 
-/* estado virado */
 .voucher-card.voucher-flipped .voucher-inner {
   transform: rotateY(180deg);
 }
 
-/* faces */
 .voucher-front,
 .voucher-back {
   position: absolute;
@@ -544,7 +532,6 @@ body.quiz-body {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
 }
 
-/* frente (fechada) */
 .voucher-front {
   background: radial-gradient(circle at top left, rgba(255,215,242,0.35), rgba(18,7,40,0.96));
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -563,7 +550,6 @@ body.quiz-body {
   opacity: 0.85;
 }
 
-/* verso (conteúdo) */
 .voucher-back {
   background: rgba(18, 7, 40, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -583,7 +569,7 @@ body.quiz-body {
   text-align: center;
 }
 
-/* VOLTAR PARA CARTINHA */
+/* VOLTAR */
 .quiz-back {
   margin-top: 70px;
   text-align: center;
@@ -603,12 +589,11 @@ body.quiz-body {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
 }
 
-/* espaço vazio extra no final da página */
 .quiz-footer-spacer {
   height: 80px;
 }
 
-/* ---------- TELINHA DE PARABÉNS ---------- */
+/* MODAL DE PARABÉNS */
 .congrats-overlay {
   position: fixed;
   inset: 0;
@@ -680,7 +665,7 @@ body.quiz-body {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
 }
 
-/* ---------- CONFETE ---------- */
+/* CONFETE */
 .confetti-container {
   position: absolute;
   inset: 0;
@@ -708,19 +693,420 @@ body.quiz-body {
   }
 }
 
-/* RESPONSIVO */
+/* RESPONSIVO TABLETS */
 @media (max-width: 900px) {
   .memory-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
+/* RESPONSIVO CELULARES */
 @media (max-width: 640px) {
+
+  body.quiz-body {
+    min-height: 100vh;
+    padding: 16px 10px 24px;
+  }
+
+  /* MENU HORIZONTAL NO TOPO */
+  .nav-3d-section--side {
+    display: block;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 8px auto 22px;
+    z-index: 40;
+  }
+
+  .nav-3d-track--side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-3d-track--side .nav-3d-item {
+    min-width: 0;
+    padding: 9px 13px;
+    text-align: center;
+    font-size: 0.78rem;
+    transform: none;
+  }
+
+  /* CONTEÚDO */
   .quiz-main {
-    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto 50px;
+    padding: 0 2px;
+  }
+
+  .quiz-header {
+    margin-bottom: 18px;
+  }
+
+  .quiz-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .quiz-title {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .quiz-subtitle {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    padding: 0 6px;
+  }
+
+  .quiz-card {
+    padding: 17px 13px 19px;
+    border-radius: 19px;
+  }
+
+  .quiz-section-title {
+    font-size: 1.05rem;
+  }
+
+  .quiz-progress {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    line-height: 1.5;
+  }
+
+  .quiz-question {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 8px 0 14px;
+  }
+
+  .quiz-options {
+    gap: 9px;
+  }
+
+  .quiz-option-btn {
+    padding: 12px 13px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    border-radius: 15px;
+  }
+
+  .quiz-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .quiz-btn,
+  .quiz-secondary-btn {
+    min-height: 40px;
+  }
+
+  .quiz-result {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* JOGO DA MEMÓRIA */
+  .memory-section {
+    margin-top: 28px;
+  }
+
+  .memory-header {
+    margin-bottom: 12px;
+  }
+
+  .memory-title {
+    font-size: 1.85rem;
+  }
+
+  .memory-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .memory-stats {
+    gap: 9px 12px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .memory-label {
+    letter-spacing: 0.08em;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 5px;
+  }
+
+  .memory-card-inner,
+  .memory-card-front,
+  .memory-card-back {
+    border-radius: 8px;
+  }
+
+  .memory-card-back {
+    font-size: 1.1rem;
+  }
+
+  .memory-actions {
+    margin-top: 12px;
+  }
+
+  /* VALES */
+  .vouchers-section {
+    margin-top: 28px;
+  }
+
+  .vouchers-title {
+    font-size: 1.85rem;
+  }
+
+  .vouchers-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .vouchers-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .voucher-inner {
+    height: 150px;
+  }
+
+  .voucher-front,
+  .voucher-back {
+    padding: 14px 12px;
+    border-radius: 17px;
+  }
+
+  .voucher-label {
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+  }
+
+  .voucher-hint {
+    font-size: 0.76rem;
+  }
+
+  .voucher-title {
+    font-size: 0.95rem;
+  }
+
+  .voucher-text {
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  /* BOTÃO VOLTAR */
+  .quiz-back {
+    margin-top: 42px;
+  }
+
+  .back-button {
+    min-height: 42px;
+    padding: 10px 20px;
+  }
+
+  .quiz-footer-spacer {
+    height: 95px;
+  }
+
+  /* PLAYER */
+  .music-player {
+    left: 50%;
+    right: auto;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: calc(100% - 20px);
+    max-width: 360px;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    justify-content: space-between;
+  }
+
+  .music-play-btn {
+    flex-shrink: 0;
+  }
+
+  .music-info {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .music-title {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .music-artist {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .music-volume {
+    flex-shrink: 0;
+    gap: 3px;
+  }
+
+  .music-volume-icon {
+    font-size: 0.78rem;
   }
 
   #volumeSlider {
-    width: 60px;
+    width: 48px;
   }
+
+  /* MODAL */
+  .congrats-overlay {
+    padding: 16px 0;
+  }
+
+  .congrats-card {
+    width: calc(100% - 28px);
+    max-width: 420px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 24px 17px 20px;
+    border-radius: 20px;
+  }
+
+  .congrats-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+
+  .congrats-title {
+    font-size: 1.65rem;
+    line-height: 1.3;
+  }
+
+  .congrats-text {
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+
+  .congrats-btn {
+    max-width: 100%;
+    padding: 10px 18px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+  body.quiz-body {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .quiz-main {
+    padding: 0;
+  }
+
+  .quiz-title {
+    font-size: 1.8rem;
+  }
+
+  .quiz-card {
+    padding: 15px 10px 17px;
+  }
+
+  .quiz-question {
+    font-size: 1rem;
+  }
+
+  .memory-title,
+  .vouchers-title {
+    font-size: 1.7rem;
+  }
+
+  .memory-grid {
+    max-width: 290px;
+    gap: 5px;
+  }
+
+  .memory-stats {
+    gap: 8px;
+    font-size: 0.68rem;
+  }
+
+  .nav-3d-track--side {
+    gap: 6px;
+  }
+
+  .nav-3d-track--side .nav-3d-item {
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  .music-player {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .music-info {
+    flex: 1;
+  }
+
+  .music-title {
+    font-size: 0.72rem;
+  }
+
+  .music-artist {
+    font-size: 0.64rem;
+  }
+
+  #volumeSlider {
+    width: 40px;
+  }
+}
+/* ==========================================
+   VALE 03 — USADO
+========================================== */
+
+/* Mantém a aparência levemente diferente */
+.vouchers-grid > .voucher-card:nth-child(3) {
+  position: relative;
+  filter: saturate(0.75);
+}
+
+/* Selo fixo no cartão */
+.vouchers-grid > .voucher-card:nth-child(3)::after {
+  content: "USADO";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  padding: 5px 12px;
+
+  background: #b78b45;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+
+  border-radius: 20px;
+  z-index: 10;
+  pointer-events: none;
 }

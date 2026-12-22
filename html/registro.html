@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030806">
+  <meta name="description" content="Registro de acesso restrito.">
+  <title>??? | Acesso restrito</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/registro.css">
+</head>
+<body>
+
+  <canvas id="codeRain" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="screen-vignette" aria-hidden="true"></div>
+
+  <!-- MENU LATERAL -->
+  <nav class="side-menu" aria-label="Navegação principal">
+    <a href="timeline.html">Timeline</a>
+    <a href="quiz.html">Joguinhos</a>
+    <a href="flor.html">Surpresa</a>
+    <a class="active" href="registro.html" aria-current="page">???</a>
+  </nav>
+
+  <main class="terminal-wrap">
+
+    <!-- BARRA SUPERIOR -->
+    <header class="system-bar">
+      <div class="system-brand">
+        <span class="brand-mark">[ J/J ]</span>
+        <span>REMOTE TERMINAL</span>
+      </div>
+
+      <div class="connection">
+        <span class="live-dot"></span>
+        CONEXÃO ATIVA
+      </div>
+    </header>
+
+    <section class="terminal" aria-live="polite">
+
+      <!-- TÍTULO -->
+      <div class="terminal-heading">
+        <p class="micro-label">// SESSÃO NÃO IDENTIFICADA</p>
+
+        <div class="glitch-title" data-text="ACESSO RESTRITO">
+          ACESSO RESTRITO
+        </div>
+
+        <p class="subheading">
+          Uma atividade incomum foi detectada neste sistema.
+        </p>
+      </div>
+
+      <!-- TERMINAL -->
+      <div class="console" aria-label="Simulação visual de terminal">
+
+        <div class="console-top">
+          <span></span>
+          <span></span>
+          <span></span>
+          <b>system_log.exe</b>
+          <em>LIVE</em>
+        </div>
+
+        <div class="console-lines" id="consoleLines">
+          <p><i>[00:00:01]</i> Inicializando protocolo de acesso...</p>
+          <p><i>[00:00:02]</i> Verificando integridade dos registros...</p>
+          <p><i>[00:00:03]</i> <strong>AVISO:</strong> uma informação permanece bloqueada.</p>
+          <p><i>[00:00:04]</i> Aguardando autorização temporal<span class="cursor">_</span></p>
+        </div>
+
+      </div>
+
+      <!-- STATUS -->
+      <div class="status-row">
+        <span class="status-indicator"></span>
+        <span id="statusLabel">PROTOCOLO EM ESPERA</span>
+        <span class="status-code">ERR: 0x0000</span>
+      </div>
+
+      <!-- CONTADOR -->
+      <div class="countdown-block">
+
+        <p class="micro-label">
+          // TEMPO RESTANTE PARA LIBERAÇÃO
+        </p>
+
+        <div class="countdown" id="countdown" aria-label="Contagem regressiva">
+
+          <div class="time-unit">
+            <strong id="days">00</strong>
+            <span>DIAS</span>
+          </div>
+
+          <b class="colon">:</b>
+
+          <div class="time-unit">
+            <strong id="hours">00</strong>
+            <span>HORAS</span>
+          </div>
+
+          <b class="colon">:</b>
+
+          <div class="time-unit">
+            <strong id="minutes">00</strong>
+            <span>MIN</span>
+          </div>
+
+          <b class="colon">:</b>
+
+          <div class="time-unit">
+            <strong id="seconds">00</strong>
+            <span>SEG</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RODAPÉ -->
+      <div class="terminal-footer">
+        <span class="blink">AGUARDANDO INPUT_</span>
+      </div>
+
+      <!-- ÁREA DE LIBERAÇÃO -->
+      <section class="unlock-panel" id="unlockPanel" hidden>
+
+        <p class="micro-label">// AUTORIZAÇÃO CONCEDIDA</p>
+
+        <h2>ARQUIVO DESBLOQUEADO</h2>
+
+        <p id="unlockText">
+          A próxima etapa está disponível.
+        </p>
+
+        <div class="qr-frame" id="qrFrame" hidden>
+          <img id="qrCode" alt="QR Code para acessar a instalação do aplicativo">
+        </div>
+
+        <a class="download-link" id="downloadLink" href="#" target="_blank" rel="noopener" hidden>
+          INICIAR DOWNLOAD
+        </a>
+
+      </section>
+
+    </section>
+
+    <footer class="page-footer">
+      ???????????????????????????????
+    </footer>
+
+  </main>
+
+  <script src="js/registro.js"></script>
+
+</body>
+</html>

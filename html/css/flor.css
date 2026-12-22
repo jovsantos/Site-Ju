@@ -198,9 +198,38 @@ body {
   text-align: left;
 }
 
+/* MENU DE NAVEGAÇÃO MOBILE */
 @media (max-width: 640px) {
   .nav-3d-section--side {
-    display: none;
+    display: block;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 20px;
+    padding: 0 10px;
+    z-index: 40;
+  }
+
+  .nav-3d-track--side {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-3d-track--side .nav-3d-item {
+    min-width: auto;
+    padding: 9px 13px;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  .nav-3d-item--active {
+    transform: none;
   }
 }
 
